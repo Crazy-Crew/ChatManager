@@ -1,8 +1,10 @@
 package me.h1dd3nxn1nja.chatmanager.managers;
 
 import com.ryderbelserion.chatmanager.enums.Files;
+import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.paper.builders.folia.FoliaScheduler;
 import com.ryderbelserion.fusion.paper.builders.folia.Scheduler;
+import com.ryderbelserion.fusion.paper.internal.configurate.CommentedConfigurationNode;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
 import me.h1dd3nxn1nja.chatmanager.Methods;
 import me.h1dd3nxn1nja.chatmanager.utils.BossBarUtil;
@@ -12,6 +14,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class AutoBroadcastManager {
 
@@ -22,23 +25,25 @@ public class AutoBroadcastManager {
 	private static final Server server = plugin.getServer();
 	
 	public static void globalMessages() {
-		final FileConfiguration autobroadcast = Files.AUTO_BROADCAST.getConfiguration();
+		final CommentedConfigurationNode autobroadcast = Files.AUTO_BROADCAST.getConfiguration();
 
-		final String prefix = autobroadcast.getString("Auto_Broadcast.Global_Messages.Prefix", "&7[&6AutoBroadcast&7] &r");
-		final int interval = autobroadcast.getInt("Auto_Broadcast.Global_Messages.Interval", 30);
-		final List<String> messages = autobroadcast.getStringList("Auto_Broadcast.Global_Messages.Messages");
+		final String prefix = autobroadcast.node("Auto_Broadcast", "Global_Messages", "Prefix").getString("&7[&6AutoBroadcast&7] &r");
+		final int interval = autobroadcast.node("Auto_Broadcast", "Global_Messages", "Interval").getInt(30);
+		final List<String> messages = StringUtils.getStringList(autobroadcast.node("Auto_Broadcast", "Global_Messages", "Messages"), List.of());
 
 		new FoliaScheduler(plugin, Scheduler.global_scheduler) {
 			int line = 0;
 
 			@Override
 			public void run() {
-				if (autobroadcast.getBoolean("Auto_Broadcast.Global_Messages.Enable", false)) {
+				if (autobroadcast.node("Auto_Broadcast", "Global_Messages", "Enable").getBoolean(false)) {
 					for (Player player : server.getOnlinePlayers()) {
-						if (autobroadcast.getBoolean("Auto_Broadcast.Global_Messages.Header_And_Footer", false)) {
-							Methods.sendMessage(player, prefix, autobroadcast.getString("Auto_Broadcast.Global_Messages.Header"), false);
+						final boolean hasHeader = autobroadcast.node("Auto_Broadcast", "Global_Messages", "Header_And_Footer").getBoolean(false);
+
+						if (hasHeader) {
+							Methods.sendMessage(player, prefix, autobroadcast.node("Auto_Broadcast", "Global_Messages", "Header").getString(""), false);
 							Methods.sendMessage(player, prefix, messages.get(line).replace("{prefix}", prefix).replace("\\n", "\n"), false);
-							Methods.sendMessage(player, prefix, autobroadcast.getString("Auto_Broadcast.Global_Messages.Footer"), false);
+							Methods.sendMessage(player, prefix, autobroadcast.node("Auto_Broadcast", "Global_Messages", "Footer").getString(""), false);
 						} else {
 							Methods.sendMessage(player, prefix, messages.get(line).replace("{prefix}", prefix).replace("\\n", "\n"), false);
 						}
@@ -55,17 +60,15 @@ public class AutoBroadcastManager {
 	}
 	
 	public static void perWorldMessages() {
-		final FileConfiguration autobroadcast = Files.AUTO_BROADCAST.getConfiguration();
+		final CommentedConfigurationNode autobroadcast = Files.AUTO_BROADCAST.getConfiguration();
 
-		final String prefix = autobroadcast.getString("Auto_Broadcast.Per_World_Messages.Prefix", "&7[&6AutoBroadcast&7] &r");
-		final int interval = autobroadcast.getInt("Auto_Broadcast.Per_World_Messages.Interval", 60);
+		final String prefix = autobroadcast.node("Auto_Broadcast", "Per_World_Messages", "Prefix").getString("&7[&6AutoBroadcast&7] &r");
+		final int interval = autobroadcast.node("Auto_Broadcast", "Per_World_Messages", "Interval").getInt(60);
 
 		worlds.clear();
 
-		for (final String key : autobroadcast.getConfigurationSection("Auto_Broadcast.Per_World_Messages.Messages").getKeys(false)) {
-			World w = new World(key, autobroadcast.getStringList("Auto_Broadcast.Per_World_Messages.Messages." + key), 0);
-
-			worlds.add(w);
+		for (final Map.Entry<Object, CommentedConfigurationNode> entries : autobroadcast.node("Auto_Broadcast", "Per_World_Messages", "Messages").childrenMap().entrySet()) {
+			worlds.add(new World(entries.getKey().toString(), StringUtils.getStringList(entries.getValue(), List.of()), 0));
 		}
 
 		new FoliaScheduler(plugin, Scheduler.global_scheduler) {

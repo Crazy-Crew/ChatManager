@@ -11,10 +11,10 @@ import com.ryderbelserion.chatmanager.managers.ServerManager;
 import com.ryderbelserion.chatmanager.plugins.VanishSupport;
 import com.ryderbelserion.chatmanager.plugins.VaultSupport;
 import com.ryderbelserion.chatmanager.plugins.papi.PlaceholderAPISupport;
-import com.ryderbelserion.fusion.core.api.registry.mods.ModRegistry;
+import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import com.ryderbelserion.fusion.paper.FusionPaper;
-import com.ryderbelserion.fusion.paper.files.PaperFileManager;
 import me.h1dd3nxn1nja.chatmanager.commands.CommandAntiSwear;
 import me.h1dd3nxn1nja.chatmanager.commands.CommandAutoBroadcast;
 import me.h1dd3nxn1nja.chatmanager.commands.CommandBannedCommands;
@@ -79,7 +79,7 @@ public class ChatManager extends JavaPlugin {
         return JavaPlugin.getPlugin(ChatManager.class);
     }
 
-    private PaperFileManager fileManager;
+    private FileManager fileManager;
     private ServerManager serverManager;
     private PluginHandler pluginHandler;
     private ModRegistry modManager;
@@ -95,11 +95,11 @@ public class ChatManager extends JavaPlugin {
 
         final Path path = getDataPath();
 
-        this.fileManager.addPaperFile(path.resolve("config.yml"))
-                .addPaperFile(path.resolve("Messages.yml"))
-                .addPaperFile(path.resolve("bannedwords.yml"))
-                .addPaperFile(path.resolve("AutoBroadcast.yml"))
-                .addPaperFile(path.resolve("bannedcommands.yml"))
+        this.fileManager.addFile(path.resolve("config.yml"), FileType.YAML)
+                .addFile(path.resolve("Messages.yml"), FileType.YAML)
+                .addFile(path.resolve("bannedwords.yml"), FileType.YAML)
+                .addFile(path.resolve("AutoBroadcast.yml"), FileType.YAML)
+                .addFile(path.resolve("bannedcommands.yml"), FileType.YAML)
                 .addFolder(path.resolve("Logs"), FileType.LOG);
 
         this.serverManager = new ServerManager();
@@ -158,7 +158,7 @@ public class ChatManager extends JavaPlugin {
         return this.pluginHandler;
     }
 
-    public @NotNull final PaperFileManager getFileManager() {
+    public @NotNull final FileManager getFileManager() {
         return this.fileManager;
     }
 

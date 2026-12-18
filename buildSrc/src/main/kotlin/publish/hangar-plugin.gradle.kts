@@ -32,11 +32,35 @@ hangarPublish {
                         required = false
                     }
 
-                    url("LuckPerms", "https://modrinth.com/plugin/luckperms") {
+                    hangar("FancyHolograms") {
                         required = false
                     }
 
-                    url("Vault", "https://www.spigotmc.org/resources/vault.34315/") {
+                    url("CMI", "https://www.spigotmc.org/resources/cmi-300-commands-insane-kits-portals-essentials-economy-mysql-sqlite-much-more.3742/") {
+                        required = false
+                    }
+
+                    url("DecentHolograms", "https://modrinth.com/plugin/decentholograms") {
+                        required = false
+                    }
+
+                    url("ItemsAdder", "https://polymart.org/product/1851/itemsadder") {
+                        required = false
+                    }
+
+                    url("HMCWraps", "https://www.spigotmc.org/resources/%E2%9C%85-1-20-4-1-21-%E2%9C%A8-hmcwraps-%E2%9A%99%EF%B8%8F-custom-skins-colors-for-tools-and-armor-%E2%AD%95-nexo-itemsadder-ready.107099/") {
+                        required = false
+                    }
+
+                    url("CraftEngine", "https://modrinth.com/plugin/craftengine") {
+                        required = false
+                    }
+
+                    url("Oraxen", "https://polymart.org/product/629/oraxen") {
+                        required = false
+                    }
+
+                    url("Nexo", "https://polymart.org/resource/nexo.6901") {
                         required = false
                     }
                 }

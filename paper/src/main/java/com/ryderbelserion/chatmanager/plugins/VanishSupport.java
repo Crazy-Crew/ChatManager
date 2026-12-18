@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatmanager.plugins;
 
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.registry.mods.objects.Mod;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.kyori.api.mods.objects.Mod;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
 import org.bukkit.entity.Player;

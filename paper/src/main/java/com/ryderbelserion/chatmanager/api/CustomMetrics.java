@@ -1,10 +1,10 @@
 package com.ryderbelserion.chatmanager.api;
 
 import com.ryderbelserion.chatmanager.enums.Files;
+import com.ryderbelserion.fusion.paper.internal.configurate.CommentedConfigurationNode;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
-import org.bukkit.configuration.file.FileConfiguration;
 
 public class CustomMetrics {
 
@@ -17,13 +17,13 @@ public class CustomMetrics {
     }
 
     public void start() {
-        FileConfiguration config = Files.CONFIG.getConfiguration();
+        CommentedConfigurationNode config = Files.CONFIG.getConfiguration();
 
-        addCustomChart(new SimplePie("chat_format", () -> config.getString("Chat_Format.Enable", "false")));
+        addCustomChart(new SimplePie("chat_format", () -> String.valueOf(config.node("Chat_Format", "Enable").getBoolean(false))));
 
-        addCustomChart(new SimplePie("chat_radius", () -> config.getString("Chat_Radius.Enable", "false")));
+        addCustomChart(new SimplePie("chat_radius", () -> String.valueOf(config.node("Chat_Radius", "Enable").getBoolean(false))));
 
-        addCustomChart(new SimplePie("per_world_chat", () -> config.getString("Per_World_Chat.Enable", "false")));
+        addCustomChart(new SimplePie("per_world_chat", () -> String.valueOf(config.node("Per_World_Chat", "Enable").getBoolean(false))));
     }
 
     public void addCustomChart(final SimplePie pie) {

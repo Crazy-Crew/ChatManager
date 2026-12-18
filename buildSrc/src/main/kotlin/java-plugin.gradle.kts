@@ -49,7 +49,7 @@ tasks {
         )
 
         with(copySpec {
-            include("*plugin.yml", "*version.json")
+            include("*paper-plugin.yml", "*version.json")
 
             from("src/main/resources") {
                 expand(inputs.properties)

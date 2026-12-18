@@ -1,10 +1,14 @@
 package com.ryderbelserion.chatmanager.enums;
 
+import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
-import com.ryderbelserion.fusion.paper.files.PaperFileManager;
+import com.ryderbelserion.fusion.files.enums.FileType;
+import com.ryderbelserion.fusion.files.exceptions.CustomException;
+import com.ryderbelserion.fusion.files.types.YamlCustomFile;
+import com.ryderbelserion.fusion.paper.internal.configurate.CommentedConfigurationNode;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
-import org.bukkit.configuration.file.YamlConfiguration;
 import java.nio.file.Path;
+import java.util.Optional;
 
 public enum Files {
 
@@ -21,7 +25,7 @@ public enum Files {
 
     private final Path path = this.plugin.getDataPath();
 
-    private final PaperFileManager fileManager = plugin.getFileManager();
+    private final FileManager fileManager = plugin.getFileManager();
 
     /**
      * A constructor to build a file
@@ -41,8 +45,14 @@ public enum Files {
         return this.strippedName;
     }
 
-    public final YamlConfiguration getConfiguration() {
-        return this.fileManager.getPaperFile(this.path.resolve(this.fileName)).get().getConfiguration();
+    public final CommentedConfigurationNode getConfiguration() {
+        final Optional<YamlCustomFile> optional = this.fileManager.getYamlFile(this.path.resolve(this.fileName));
+
+        if (optional.isEmpty()) {
+            throw new CustomException("Failed to find file %s".formatted(this.fileName));
+        }
+
+        return optional.get().getConfig();
     }
 
     public void save() {
@@ -50,6 +60,6 @@ public enum Files {
     }
 
     public void reload() {
-        this.fileManager.addPaperFile(this.path.resolve(this.fileName), consumer -> consumer.addAction(FileAction.RELOAD_FILE));
+        this.fileManager.addFile(this.path.resolve(this.fileName), FileType.YAML, consumer -> consumer.addAction(FileAction.RELOAD_FILE));
     }
 }

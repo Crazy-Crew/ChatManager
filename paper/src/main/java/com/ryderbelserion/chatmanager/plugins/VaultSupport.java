@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatmanager.plugins;
 
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.registry.mods.objects.Mod;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.kyori.api.mods.objects.Mod;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
 import net.milkbowl.vault.chat.Chat;
 import net.milkbowl.vault.permission.Permission;
@@ -21,15 +21,13 @@ public class VaultSupport extends Mod {
     }
 
     @Override
-    public Mod init() {
+    public void init() {
         if (!isEnabled()) {
-            return this;
+            return;
         }
 
         setupChat();
         setupPermissions();
-
-        return this;
     }
 
     public static String getPlayerPrefix(Player player) {

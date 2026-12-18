@@ -1,9 +1,9 @@
 package com.ryderbelserion.chatmanager.plugins.papi;
 
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.constants.ModSupport;
-import com.ryderbelserion.fusion.core.api.registry.mods.ModRegistry;
-import com.ryderbelserion.fusion.core.api.registry.mods.objects.Mod;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.kyori.api.constants.ModSupport;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
+import com.ryderbelserion.fusion.kyori.api.mods.objects.Mod;
 import me.h1dd3nxn1nja.chatmanager.ChatManager;
 
 public class PlaceholderAPISupport extends Mod {
@@ -19,21 +19,17 @@ public class PlaceholderAPISupport extends Mod {
     }
 
     @Override
-    public Mod init() {
+    public void init() {
         if (isEnabled()) {
             this.expansion = new PlaceholderAPIExpansion();
             this.expansion.register();
         }
-
-        return this;
     }
 
-    public Mod stop() {
+    public void stop() {
         if (this.expansion != null) {
             this.expansion.unregister();
         }
-
-        return this;
     }
 
     @Override
